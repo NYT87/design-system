@@ -106,9 +106,7 @@ export function GettingStarted() {
     <>
       <section className="block">
         <h2>1. Install</h2>
-        <p className="muted">The packages live in GitHub Packages, which needs a token to install. Add this <code>.npmrc</code> to your project:</p>
-        <CodeBlock language="ini" code={'@nyt87:registry=https://npm.pkg.github.com\n//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}'} />
-        <p className="muted">Set <code>NODE_AUTH_TOKEN</code> to a GitHub token with <code>read:packages</code> (locally: <code>gh auth refresh -s read:packages</code>, then <code>export NODE_AUTH_TOKEN=$(gh auth token)</code>; in Actions: <code>secrets.GITHUB_TOKEN</code>). Then:</p>
+        <p className="muted">The packages are public on npmjs.org:</p>
         <CodeBlock language="bash" code={'npm i @nyt87/tokens @nyt87/ui'} />
       </section>
       <section className="block">

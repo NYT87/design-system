@@ -47,7 +47,7 @@ Releases are automated with [Release Please](https://github.com/googleapis/relea
 
    Release Please looks at which folder a commit changed (`packages/tokens`, `packages/icons` or `packages/ui`), so the scope is for readers.
 2. Release Please opens (and keeps updating) one **release PR** with the version bumps and changelogs. CI is run on it automatically.
-3. **Merge the release PR** when you want to ship. That creates the tags (`tokens-vX.Y.Z`, `ui-vX.Y.Z`) and GitHub releases, and the same workflow then publishes exactly the packages that were released to GitHub Packages.
+3. **Merge the release PR** when you want to ship. That creates the tags (`tokens-vX.Y.Z`, `ui-vX.Y.Z`) and GitHub releases, and the same workflow then publishes exactly the packages that were released to npmjs.org.
 
 `@nyt87/ui` accepts any `@nyt87/tokens` 0.x (`>=0.1.0 <1.0.0`). When a tokens change would break the UI package, raise that range in the same PR.
 
@@ -56,16 +56,9 @@ To publish a version that is in `package.json` but not on the registry (a retry,
 Workflows: `ci.yml` (checks on every PR), `release.yml` (release PR and publish), `pages.yml` (docs site on every push to `main`).
 
 ## Using the packages in a project
-GitHub Packages needs a token to install, even for public packages.
+The packages are public on npmjs.org: no token or `.npmrc` needed.
 
-1. Add `.npmrc` to the project (safe to commit, it holds no secret):
-```
-@nyt87:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
-```
-2. Locally: `gh auth refresh -s read:packages`, then `export NODE_AUTH_TOKEN=$(gh auth token)` (put it in your shell profile).
-3. In GitHub Actions of the consuming repo: give the job `permissions: { contents: read, packages: read }` and set `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` on the install step. In the package's settings on GitHub (Package settings > Manage Actions access), add each consuming repository so its `GITHUB_TOKEN` may read it.
-4. `npm i @nyt87/tokens @nyt87/ui` (and `@nyt87/icons` if you need icons), import the two stylesheets once, write the HTML from a component page, and import only the behaviours the page needs (`@nyt87/ui/menu`, `/tabs`, `/modal`, `/copy`, `/drop`, `/theme-scope`). See the docs site, Getting started.
+`npm i @nyt87/tokens @nyt87/ui` (and `@nyt87/icons` if you need icons), import the two stylesheets once, write the HTML from a component page, and import only the behaviours the page needs (`@nyt87/ui/menu`, `/tabs`, `/modal`, `/copy`, `/drop`, `/theme-scope`). See the docs site, Getting started.
 
 ## Adding a component
 1. Styles in `packages/ui/src/styles.css` (tokens only, `ds-` prefix). Use native elements first; add a behaviour in `packages/ui/src/behaviors/` only when the platform has no answer, as a small delegated-event module with its own entry in `tsup.config.ts` and `package.json` exports.
