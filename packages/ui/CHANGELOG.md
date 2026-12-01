@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.7](https://github.com/NYT87/design-system/compare/ui-v0.2.6...ui-v0.2.7) (2026-12-01)
+
+
+### Features
+
+* **ui:** button swatches for a colour that's saved when chosen; colour dots keep an edge ([af878b6](https://github.com/NYT87/design-system/commit/af878b69adbf74a92fa6030575bacedaf7516e53))
+* **ui:** button swatches for a colour that's saved when chosen; colour dots keep an edge ([fdf79d6](https://github.com/NYT87/design-system/commit/fdf79d605d85c7cb2f668915a617799e1cc3e553))
+
 ## [0.2.6](https://github.com/NYT87/design-system/compare/ui-v0.2.5...ui-v0.2.6) (2026-12-01)
 
 
