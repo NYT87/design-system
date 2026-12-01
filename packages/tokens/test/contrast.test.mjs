@@ -37,6 +37,19 @@ test('defineTheme returns css scoped to the attribute, for light, OS dark and fo
   assert.match(css, /:root\[data-accent='acme'\]\[data-theme='dark'\]/);
 });
 
+test('a theme also reaches an element inside that forces a mode with data-theme', () => {
+  const { css } = defineTheme({ name: 'acme', light: { accent: '#0a5ad4' }, dark: { accent: '#5aa2ff', 'on-accent': '#08111c' } });
+  assert.match(css, /:root\[data-accent='acme'\] \[data-theme='dark'\][^{]*\{\n  --accent: #5aa2ff;/);
+  assert.match(css, /:root\[data-accent='acme'\] \[data-theme='light'\] \{\n  --accent: #0a5ad4;/);
+});
+
+test('tokens.css lets data-theme on any element force its mode', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../dist/tokens.css', import.meta.url), 'utf8');
+  assert.match(css, /, \[data-theme='dark'\] \{\n  --bg: #/);
+  assert.match(css, /\n\[data-theme='light'\] \{\n  --bg: #/);
+});
+
 test('themeCss on a scope nests under :root for dark', () => {
   const css = themeCss('.t', { dark: { accent: '#fff' } }, { on: 'scope' });
   assert.match(css, /:root:not\(\[data-theme='light'\]\) \.t \{/);

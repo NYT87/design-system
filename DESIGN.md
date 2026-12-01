@@ -5,7 +5,7 @@ Applies to every product. A project's own `DESIGN.md` may only add rules, or ove
 ## Principles
 1. **Tool, not brochure.** Show real data, IDs and states. Precision beats decoration.
 2. **One accent per product.** Accent means "primary action / connected / go". Status colours (`ok`, `warn`, `danger`) are never used as decoration.
-3. **Both themes are first-class.** Every colour has a light and a dark value. Dark follows the OS; `data-theme` forces one.
+3. **Both themes are first-class.** Every colour has a light and a dark value. Dark follows the OS; `data-theme` forces one, on `<html>` or on any element inside (a dark band on a light page: give it `background: var(--bg); color: var(--fg)`).
 4. **Accessible by construction.** `npm test` checks WCAG contrast for every text/background pair in all theme + accent combinations. A token change that fails the test does not ship.
 5. **As little JavaScript as possible.** Components are HTML and CSS with native elements; a script only where the platform has no answer, each a few hundred bytes and framework-free.
 6. **Identifiers are monospace and never translated** (`--font-mono`).

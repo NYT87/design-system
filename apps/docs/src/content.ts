@@ -78,13 +78,14 @@ export const components: ComponentDoc[] = [
     summary: 'What a product does, as short titled points in a grid that reflows from one to several columns. Shown in a page section.',
     js: null,
     use: ['Three to eight points, each a few words of title and one sentence.', 'Wrap each part of a landing page in section.ds-section with a ds-section__title.', 'Mark Korean (or any other language) text with lang so it gets the right font and pronunciation.'],
-    avoid: ['Icons that only decorate: a title says more.', 'Paragraphs: link to a page instead.'],
+    avoid: ['An icon on some points and not others: give every point one, or none.', 'Paragraphs: link to a page instead.'],
     a11y: ['The list is a real <ul>, so screen readers announce how many points there are.', 'A section is named by its title through aria-labelledby; feature titles are the next heading level.'],
     api: {
       'Elements and classes': [
         { name: 'section.ds-section', values: 'aria-labelledby', description: 'A part of a page, with space above and a dividing line.' },
         { name: 'h2.ds-section__title', values: '', description: 'The section\'s heading.' },
         { name: 'ul.ds-features', values: '', description: 'The grid. Columns are at least 15rem wide.' },
+        { name: 'span.ds-features__icon', values: 'aria-hidden="true", data-theme', description: 'Optional tile above the title, holding one svg or img in the accent. data-theme="dark" puts it on the dark surface in both modes.' },
         { name: 'h3.ds-features__title', values: '', description: 'A point\'s title.' },
         { name: 'p.ds-features__text', values: '', description: 'One sentence, in the muted colour.' },
       ],
@@ -239,7 +240,7 @@ export const components: ComponentDoc[] = [
       'Elements and classes': [
         { name: 'dl.ds-details', values: '', description: 'The list.' },
         { name: '.ds-details__row', values: 'dt, dd', description: 'One fact: label, then value.' },
-        { name: '.ds-details__action', values: 'button', description: 'Optional action, on the right of the row.' },
+        { name: 'dd.ds-details__action', values: 'button', description: 'Optional action, on the right of the row. A <dd>, since a row may hold only <dt> and <dd>.' },
       ],
     },
   },
