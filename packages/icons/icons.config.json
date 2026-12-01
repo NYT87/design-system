@@ -8,6 +8,7 @@
     "eye", "eye-off", "play", "send", "link",
     "circle-check", "circle-exclamation-point", "triangle-exclamation-point", "info", "clock", "loader", "shield-check", "ban", "circle-question-mark",
     "sun", "moon", "monitor",
-    "terminal", "code", "file-text", "mail", "inbox", "database", "server", "cloud", "bell", "map-pin", "route", "rocket"
+    "terminal", "code", "file-text", "mail", "inbox", "database", "server", "cloud", "bell", "map-pin", "route", "rocket",
+    "map", "map-pin-plus", "layers", "locate-fixed", "list", "palette", "phone", "log-in", "cloud-off"
   ]
 }

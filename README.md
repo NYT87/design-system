@@ -16,7 +16,7 @@
 | Package | What |
 |---|---|
 | `packages/tokens` (`@nyt87/tokens`) | Design tokens as CSS variables, with a WCAG contrast test. Source: `src/tokens.mjs`. |
-| `packages/icons` (`@nyt87/icons`) | The shared icon set: 67 curated [Lucide](https://lucide.dev) icons and two brand marks, as an SVG sprite and an inline helper (`icon('check')`). One place for every product's icons. |
+| `packages/icons` (`@nyt87/icons`) | The shared icon set: 74 curated [Lucide](https://lucide.dev) icons and two brand marks, as an SVG sprite and an inline helper (`icon('check')`). One place for every product's icons. |
 | `packages/ui` (`@nyt87/ui`) | Framework-free components: HTML and CSS (`ds-*` classes), plus tiny vanilla scripts (0.3 to 0.6 KB gzipped each) only for tabs, modal, header menu, copy button, file drop and theme scope. No React, no dependencies beyond the tokens. |
 | `apps/docs` | The public component guide: live examples, code, usage rules, a11y notes, props. |
 
