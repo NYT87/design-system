@@ -8,4 +8,13 @@
   </ul>
   <h2>How to delete it</h2>
   <p>Go to Account, then Delete account. Read the <a href="#code">source code</a> to see exactly what is kept.</p>
+  <blockquote><p>Deleting is permanent: there is no backup to restore from.</p></blockquote>
+  <h2>From the command line</h2>
+  <p>Run <code>app export</code> first to keep a copy.</p>
+  <pre><code>app export --out places.json
+app account delete</code></pre>
+  <table>
+    <thead><tr><th>Data</th><th>Kept after deleting</th></tr></thead>
+    <tbody><tr><td>Places and notes</td><td>No</td></tr><tr><td>Sign-in logs</td><td>30 days</td></tr></tbody>
+  </table>
 </article>
