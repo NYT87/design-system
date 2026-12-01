@@ -287,6 +287,20 @@
 .ds-prose > h3 { font-size: var(--text-lg); }
 .ds-prose > :is(ul, ol):not([class]) { padding-left: 1.25em; }
 .ds-prose a:not([class]) { color: var(--link); }
+.ds-prose > :is(h2, h3, h4) { scroll-margin-top: var(--space-4); }
+.ds-prose > h4 { margin-top: var(--space-5); font-size: var(--text-md); }
+.ds-prose li + li { margin-top: var(--space-1); }
+/* Markdown output: code, tables, quotes, pictures and rules. Wide blocks scroll on their own, not the page. */
+.ds-prose :not(pre) > code { padding: 0.1em 0.35em; font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-sunken); border: 1px solid var(--border); border-radius: 5px; overflow-wrap: break-word; }
+.ds-prose > pre:not([class]) { padding: var(--space-3) var(--space-4); overflow-x: auto; background: var(--bg-sunken); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-mono); font-size: var(--text-sm); }
+.ds-prose > table:not([class]) { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--text-sm); }
+.ds-prose > table:not([class]) :is(th, td) { padding: var(--space-2) var(--space-3); border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.ds-prose > table:not([class]) th { background: var(--bg-sunken); }
+.ds-prose > blockquote:not([class]) { padding: var(--space-2) var(--space-4); border-left: 3px solid var(--accent); background: var(--bg-sunken); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.ds-prose > blockquote:not([class]) > * { margin: 0; }
+.ds-prose > blockquote:not([class]) > * + * { margin-top: var(--space-2); }
+.ds-prose img:not([class]) { max-width: 100%; height: auto; }
+.ds-prose > hr:not([class]) { border: 0; border-top: 1px solid var(--border); margin-block: var(--space-6); }
 
 /* ---------- App kit: phone-first apps (bottom sheet, toast, chips, list rows, tab bar, search, progress, details, swatches) ---------- */
 
