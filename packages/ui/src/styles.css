@@ -1,5 +1,8 @@
 /* @nyt87/ui styles. Requires @nyt87/tokens/tokens.css. Only tokens are used for colour, size, radius and motion. */
 
+/* Korean breaks between words, not inside them; a word longer than the line may still wrap. */
+:where(:lang(ko)) { word-break: keep-all; overflow-wrap: anywhere; }
+
 .ds-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* One focus style for everything interactive. */
@@ -180,10 +183,12 @@
 .ds-code pre { margin: 0; padding: var(--space-3); overflow-x: auto; font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-normal); }
 
 /* ---------- Brand typography: headings and buttons use the heading face ---------- */
-.ds-btn, .ds-card__title, .ds-modal__title, .ds-empty__title, .ds-alert__title, .ds-tabs__tab, .ds-stat__num, .ds-brand, .ds-footer__heading {
+.ds-btn, .ds-card__title, .ds-modal__title, .ds-empty__title, .ds-alert__title, .ds-tabs__tab, .ds-stat__num, .ds-brand, .ds-footer__heading,
+.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose :is(h1, h2, h3) {
   font-family: var(--font-heading);
 }
-.ds-card__title, .ds-modal__title, .ds-empty__title { font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
+.ds-card__title, .ds-modal__title, .ds-empty__title,
+.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose :is(h1, h2, h3) { font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
 
 /* ---------- Layout helpers ---------- */
 /* --max-width is the width of the content itself; the page gutter sits outside it, so content lines up with page sections. */
@@ -245,6 +250,36 @@
 /* Hold the footer's text size and colour even when the host page styles bare <p> elements. */
 .ds-footer__tagline, .ds-footer__credit, .ds-footer__note { font-size: var(--text-sm); color: inherit; }
 .ds-footer__heart { color: var(--accent-ink); }
+
+/* ---------- Product site sections: hero, section, features, steps, prose ---------- */
+/* Hold margins and sizes even when the host page styles bare headings, <p> and lists. */
+.ds-hero { display: grid; gap: var(--space-5); padding-block: var(--space-7) var(--space-8); }
+.ds-hero__art { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); object-fit: cover; }
+.ds-hero__title { margin: 0; font-size: clamp(var(--text-3xl), 6vw, calc(var(--text-4xl) * 1.5)); line-height: var(--leading-tight); }
+.ds-hero__lead { margin: 0; max-width: 36em; color: var(--fg-muted); font-size: var(--text-lg); line-height: var(--leading-normal); }
+.ds-hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.ds-section { padding-block: var(--space-8); border-top: 1px solid var(--border); }
+.ds-section__title { margin: 0 0 var(--space-4); font-size: clamp(var(--text-2xl), 3.5vw, var(--text-3xl)); line-height: var(--leading-tight); }
+
+.ds-features { display: grid; gap: var(--space-5) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; }
+.ds-features__title { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: var(--leading-tight); }
+.ds-features__text { margin: 0; color: var(--fg-muted); line-height: var(--leading-normal); }
+
+.ds-steps { display: grid; gap: var(--space-5); margin: 0; padding-left: 1.5em; }
+.ds-steps > li::marker { color: var(--accent-ink); font-family: var(--font-heading); font-weight: 700; }
+.ds-steps__title { margin: 0 0 var(--space-1); font-size: var(--text-lg); line-height: var(--leading-tight); }
+.ds-steps__text { margin: 0; line-height: var(--leading-normal); }
+
+.ds-prose { max-width: 42em; line-height: var(--leading-normal); }
+.ds-prose > * { margin: 0; }
+.ds-prose > * + * { margin-top: var(--space-4); }
+.ds-prose > :is(h2, h3) { margin-top: var(--space-6); line-height: var(--leading-tight); }
+.ds-prose h1 { font-size: clamp(var(--text-3xl), 6vw, calc(var(--text-4xl) * 1.5)); line-height: var(--leading-tight); }
+.ds-prose h2 { font-size: var(--text-2xl); }
+.ds-prose h3 { font-size: var(--text-lg); }
+.ds-prose :is(ul, ol) { padding-left: 1.25em; }
+.ds-prose a { color: var(--link); }
 
 /* ---------- Dashboard kit ---------- */
 
