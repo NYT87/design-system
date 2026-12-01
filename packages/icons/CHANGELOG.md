@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/NYT87/design-system/compare/icons-v1.0.1...icons-v1.1.0) (2026-12-01)
+
+
+### Features
+
+* app kit for phone-first apps, and map and sync icons ([5bd7a07](https://github.com/NYT87/design-system/commit/5bd7a07e90c31564125e2a036498f86c037e2c2f))
+* **icons:** map, place and sync icons ([5b1e4ee](https://github.com/NYT87/design-system/commit/5b1e4eed57dd1cfe48a4bc08a0b38e9dbc6792f6))
+
 ## [1.0.1](https://github.com/NYT87/design-system/compare/icons-v1.0.0...icons-v1.0.1) (2026-11-26)
 
 
