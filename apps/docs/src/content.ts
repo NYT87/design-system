@@ -256,6 +256,7 @@ export const components: ComponentDoc[] = [
         { name: 'label.ds-swatch', values: 'style="--ds-swatch: <colour>"', description: 'One colour. The colour is data, so it is set inline.' },
         { name: 'input[type=radio]', values: 'aria-label, name', description: 'The choice, covering the swatch.' },
         { name: 'span.ds-swatch__dot', values: '', description: 'The drawn swatch.' },
+        { name: 'button.ds-swatch', values: 'aria-pressed, aria-label', description: 'Instead of label and radio, when choosing a colour acts at once (saves it): arrow keys then move focus without choosing.' },
       ],
     },
   },
