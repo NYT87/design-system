@@ -17,12 +17,15 @@ const block = (selector, obj, indent = '') => `${indent}${selector} {\n${decl(ob
 export function themeCss(selector, { light = {}, dark = {} } = {}, { on = 'root' } = {}) {
   const osDark = on === 'root' ? `${selector}:not([data-theme='light'])` : `:root:not([data-theme='light']) ${selector}`;
   const forcedDark = on === 'root' ? `${selector}[data-theme='dark']` : `:root[data-theme='dark'] ${selector}`;
+  // A theme on <html> also reaches an element inside it that forces a mode with data-theme (a dark band on a light page).
+  const inner = (mode) => (on === 'root' ? `, ${selector} [data-theme='${mode}']` : '');
   const parts = [];
   if (Object.keys(light).length) parts.push(block(selector, light));
   if (Object.keys(dark).length) {
     parts.push(`@media (prefers-color-scheme: dark) {\n${block(osDark, dark, '  ')}\n}`);
-    parts.push(block(forcedDark, dark));
+    parts.push(block(forcedDark + inner('dark'), dark));
   }
+  if (on === 'root' && Object.keys(light).length) parts.push(block(`${selector} [data-theme='light']`, light));
   return parts.join('\n');
 }
 

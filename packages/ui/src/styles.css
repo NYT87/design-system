@@ -267,6 +267,8 @@
 .ds-section__title { margin: 0 0 var(--space-4); font-size: clamp(var(--text-2xl), 3.5vw, var(--text-3xl)); line-height: var(--leading-tight); }
 
 .ds-features { display: grid; gap: var(--space-5) var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); margin: 0; padding: 0; list-style: none; }
+.ds-features__icon { display: inline-grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border-radius: var(--radius-md); background: var(--bg-sunken); color: var(--accent-ink); }
+.ds-features__icon > :is(svg, img) { width: 1.75rem; height: 1.75rem; }
 .ds-features__title { margin: 0 0 var(--space-1); font-size: var(--text-md); line-height: var(--leading-tight); }
 .ds-features__text { margin: 0; color: var(--fg-muted); line-height: var(--leading-normal); }
 
@@ -367,7 +369,8 @@
 .ds-details__row:last-child { border-bottom: 0; padding-bottom: 0; }
 .ds-details dt { grid-column: 1; color: var(--fg-muted); font-size: var(--text-sm); }
 .ds-details dd { grid-column: 1; margin: 0; overflow-wrap: anywhere; }
-.ds-details__action { grid-column: 2; grid-row: 1 / span 2; }
+/* A <dd>: the only valid child of a row besides <dt>. Two classes, to beat ".ds-details dd". */
+.ds-details .ds-details__action { grid-column: 2; grid-row: 1 / span 2; }
 
 /* Colour swatches: a choice of colours as radio buttons. Each swatch sets --ds-swatch. */
 .ds-swatches { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; border: 0; }

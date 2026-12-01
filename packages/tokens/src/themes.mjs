@@ -19,4 +19,22 @@ export const gori = {
   },
 };
 
-export const themes = { gori };
+/** Bongsu: Icon Navy neutrals, dark first. Dark takes Bongsu's Ember accent: nyt87 orange is below 3:1 on the navy. */
+export const bongsu = {
+  name: 'bongsu',
+  dark: {
+    bg: '#131f2a', 'bg-raised': '#1b2b3a', 'bg-sunken': '#0d161e',
+    fg: '#e2e8f0', 'fg-muted': '#a3b1c2',
+    border: '#2c3f52', 'border-strong': '#6b7f94',
+    accent: '#f7931e', 'on-accent': '#131f2a', 'accent-ink': '#fdab1a', ring: '#fdab1a',
+    shadow: 'rgb(0 0 0 / 0.45)',
+  },
+  light: {
+    bg: '#f8fafc', 'bg-raised': '#ffffff', 'bg-sunken': '#f1f5f9',
+    fg: '#0f172a', 'fg-muted': '#475569',
+    border: '#e2e8f0', 'border-strong': '#64748b',
+    shadow: 'rgb(15 23 42 / 0.12)',
+  },
+};
+
+export const themes = { gori, bongsu };
