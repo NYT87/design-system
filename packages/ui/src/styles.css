@@ -250,6 +250,8 @@
 /* Hold the footer's text size and colour even when the host page styles bare <p> elements. */
 .ds-footer__tagline, .ds-footer__credit, .ds-footer__note { font-size: var(--text-sm); color: inherit; }
 .ds-footer__heart { color: var(--accent-ink); }
+/* A footer of notes only: the bottom part alone, without a second dividing line under the footer's own. */
+.ds-footer__bottom:first-child { border-top: 0; padding-top: var(--space-6); }
 
 /* ---------- Product site sections: hero, section, features, steps, prose ---------- */
 /* Hold margins and sizes even when the host page styles bare headings, <p> and lists. */

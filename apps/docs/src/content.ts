@@ -52,7 +52,7 @@ export const components: ComponentDoc[] = [
         { name: '.ds-footer__brand', values: '.ds-brand + p.ds-footer__tagline', description: 'The brand and one or two sentences.' },
         { name: 'nav.ds-footer__col', values: 'h2.ds-footer__heading + ul', description: 'A titled link group. Name it with aria-label.' },
         { name: 'nav.ds-footer__row', values: 'a.ds-footer__link', description: 'A single row of links, instead of columns.' },
-        { name: '.ds-footer__bottom', values: 'p.ds-footer__credit, p.ds-footer__note', description: 'Copyright, studio credit and notes.' },
+        { name: '.ds-footer__bottom', values: 'p.ds-footer__credit, p.ds-footer__note', description: 'Copyright, studio credit and notes. On its own (no .ds-footer__top) it is a one-part footer, with no second dividing line.' },
       ],
     },
   },
