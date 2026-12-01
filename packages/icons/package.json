@@ -9,9 +9,6 @@
     "url": "git+https://github.com/NYT87/design-system.git",
     "directory": "packages/icons"
   },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
   "main": "./dist/icons.js",
   "types": "./dist/icons.d.ts",
   "exports": {

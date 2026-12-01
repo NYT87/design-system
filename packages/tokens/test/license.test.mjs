@@ -48,11 +48,12 @@ test('the published tarballs contain the licence files', () => {
   }
 });
 
-test('the release workflow also publishes to npmjs.org through trusted publishing, without failing the release', () => {
+test('the release workflow publishes to npmjs.org through trusted publishing, and nowhere else', () => {
   const workflow = read('.github/workflows/release.yml');
   assert.match(workflow, /NPM_TOKEN: \$\{\{ secrets\.NPM_TOKEN \}\}/);
   assert.match(workflow, /--@nyt87:registry=https:\/\/registry\.npmjs\.org\//);
   assert.match(workflow, /--access public/);
   assert.match(workflow, /id-token: write/, 'OIDC identity for trusted publishing');
-  assert.match(workflow, /continue-on-error: true/, 'the mirror never fails the GitHub Packages release');
+  assert.doesNotMatch(workflow, /npm\.pkg\.github\.com/, 'GitHub Packages is no longer published to');
+  for (const name of packages) assert.doesNotMatch(read(`packages/${name}/package.json`), /publishConfig/, `${name} has no other registry`);
 });
