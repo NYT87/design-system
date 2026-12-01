@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.6](https://github.com/NYT87/design-system/compare/ui-v0.2.5...ui-v0.2.6) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ui:** a button's label wraps when there is no room ([2284f10](https://github.com/NYT87/design-system/commit/2284f10efce740ce3a6aa57c71fc08391e9bddf6))
+* **ui:** a button's label wraps when there is no room, instead of being cut off ([696f362](https://github.com/NYT87/design-system/commit/696f3627b5b431d3fc609e9e3d4d497de2e70f73))
+
 ## [0.2.5](https://github.com/NYT87/design-system/compare/ui-v0.2.4...ui-v0.2.5) (2026-12-01)
 
 
