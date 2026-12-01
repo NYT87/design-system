@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.5](https://github.com/NYT87/design-system/compare/ui-v0.2.4...ui-v0.2.5) (2026-12-01)
+
+
+### Features
+
+* app kit for phone-first apps, and map and sync icons ([5bd7a07](https://github.com/NYT87/design-system/commit/5bd7a07e90c31564125e2a036498f86c037e2c2f))
+* **ui:** a one-part footer, of the credit and notes only ([3d9992c](https://github.com/NYT87/design-system/commit/3d9992c9b6b8f64aa8f24e0bfe2e74cead519453))
+* **ui:** a one-part footer, of the credit and notes only ([debb5d1](https://github.com/NYT87/design-system/commit/debb5d1db79410237c2ee37efc2e7c04791ed011))
+* **ui:** app kit: bottom sheet, toast, chip, list rows, tab bar, search field, progress, details list, swatches ([7c380f8](https://github.com/NYT87/design-system/commit/7c380f8af34d846e2a31ef512a641519446c78de))
+
 ## [0.2.4](https://github.com/NYT87/design-system/compare/ui-v0.2.3...ui-v0.2.4) (2026-12-01)
 
 
