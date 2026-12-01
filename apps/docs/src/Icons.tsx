@@ -9,6 +9,8 @@ const SUGGESTED: Array<[string, Array<[string, IconName]>]> = [
   ['Navigation', [['Menu', 'menu'], ['Close', 'x'], ['Back', 'arrow-left'], ['Forward', 'arrow-right'], ['External link', 'external-link'], ['More', 'ellipsis'], ['Expand', 'chevron-down']]],
   ['Theme and language', [['Light', 'sun'], ['Dark', 'moon'], ['System', 'monitor'], ['Language', 'globe']]],
   ['Contact and brands', [['Email', 'mail'], ['GitHub', 'github'], ['LinkedIn', 'linkedin']]],
+  ['Maps and places', [['Map', 'map'], ['Place', 'map-pin'], ['Save a place', 'map-pin-plus'], ['Map layers', 'layers'], ['My location', 'locate-fixed'], ['Lists', 'list'], ['Colour', 'palette'], ['Call', 'phone']]],
+  ['Account and sync', [['Sign in', 'log-in'], ['Sign out', 'log-out'], ['Account', 'user'], ['Offline', 'cloud-off'], ['Synced', 'cloud']]],
 ];
 
 export function Icons() {
