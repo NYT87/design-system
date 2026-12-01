@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.2.8](https://github.com/NYT87/design-system/compare/ui-v0.2.7...ui-v0.2.8) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ui:** a details row's action is a &lt;dd&gt;, so the list stays valid HTML ([220f5fb](https://github.com/NYT87/design-system/commit/220f5fbc6f10108a41de663418b397a7aa564f58))
+* **ui:** a details row's action is a &lt;dd&gt;, so the list stays valid HTML ([998e455](https://github.com/NYT87/design-system/commit/998e455c4c12d3382c7ac8e6a6bb983eb6371059))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @nyt87/tokens bumped from >=0.1.3 to >=0.1.4
+
 ## [0.2.7](https://github.com/NYT87/design-system/compare/ui-v0.2.6...ui-v0.2.7) (2026-12-01)
 
 

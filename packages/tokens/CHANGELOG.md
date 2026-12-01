@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/NYT87/design-system/compare/tokens-v0.1.3...tokens-v0.1.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **ui:** a details row's action is a &lt;dd&gt;, so the list stays valid HTML ([220f5fb](https://github.com/NYT87/design-system/commit/220f5fbc6f10108a41de663418b397a7aa564f58))
+* **ui:** a details row's action is a &lt;dd&gt;, so the list stays valid HTML ([998e455](https://github.com/NYT87/design-system/commit/998e455c4c12d3382c7ac8e6a6bb983eb6371059))
+
 ## [0.1.3](https://github.com/NYT87/design-system/compare/tokens-v0.1.2...tokens-v0.1.3) (2026-12-01)
 
 
