@@ -57,6 +57,68 @@ export const components: ComponentDoc[] = [
     },
   },
   {
+    id: 'hero', name: 'Hero', group: 'Layout', example: 'hero',
+    summary: 'The top of a product site: an optional wide picture, the one-line promise, a lead paragraph and the main actions.',
+    js: null,
+    use: ['One per page, right after the header, holding the page\'s only h1.', 'One primary action and at most one secondary one.', 'Decorative art takes alt="" and its width and height, so the page does not jump while it loads.'],
+    avoid: ['A lead longer than about three lines.', 'More than two buttons: the rest belong further down the page.'],
+    a11y: ['The title is the page\'s h1.', 'Buttons are links (a.ds-btn) when they go to another page.'],
+    api: {
+      'Elements and classes': [
+        { name: '.ds-hero', values: '', description: 'The block. Put it inside a .ds-container.' },
+        { name: 'img.ds-hero__art', values: 'alt="", width, height', description: 'Optional wide picture, first in the block, with rounded corners.' },
+        { name: 'h1.ds-hero__title', values: '', description: 'The promise, in the heading face, sized for the screen.' },
+        { name: 'p.ds-hero__lead', values: '', description: 'One short paragraph, in the muted colour.' },
+        { name: '.ds-hero__actions', values: 'a.ds-btn', description: 'The actions, wrapping on narrow screens.' },
+      ],
+    },
+  },
+  {
+    id: 'feature-list', name: 'Feature list', group: 'Layout', example: 'feature-list',
+    summary: 'What a product does, as short titled points in a grid that reflows from one to several columns. Shown in a page section.',
+    js: null,
+    use: ['Three to eight points, each a few words of title and one sentence.', 'Wrap each part of a landing page in section.ds-section with a ds-section__title.', 'Mark Korean (or any other language) text with lang so it gets the right font and pronunciation.'],
+    avoid: ['Icons that only decorate: a title says more.', 'Paragraphs: link to a page instead.'],
+    a11y: ['The list is a real <ul>, so screen readers announce how many points there are.', 'A section is named by its title through aria-labelledby; feature titles are the next heading level.'],
+    api: {
+      'Elements and classes': [
+        { name: 'section.ds-section', values: 'aria-labelledby', description: 'A part of a page, with space above and a dividing line.' },
+        { name: 'h2.ds-section__title', values: '', description: 'The section\'s heading.' },
+        { name: 'ul.ds-features', values: '', description: 'The grid. Columns are at least 15rem wide.' },
+        { name: 'h3.ds-features__title', values: '', description: 'A point\'s title.' },
+        { name: 'p.ds-features__text', values: '', description: 'One sentence, in the muted colour.' },
+      ],
+    },
+  },
+  {
+    id: 'steps', name: 'Steps', group: 'Display', example: 'steps',
+    summary: 'A numbered how-to: each step has a short title and what to do. The numbers take the accent.',
+    js: null,
+    use: ['Things done in order, like getting started or installing.', 'Start each title with a verb.'],
+    avoid: ['Steps that can be done in any order: use a feature list.', 'More than about six steps on one page.'],
+    a11y: ['It is an <ol>, so the numbers are real and announced.', 'Pick the title level that follows the page\'s headings (h2 under the page\'s h1).'],
+    api: {
+      'Elements and classes': [
+        { name: 'ol.ds-steps', values: '', description: 'The list.' },
+        { name: '.ds-steps__title', values: 'h2 or h3', description: 'What the step is.' },
+        { name: 'p.ds-steps__text', values: '', description: 'How to do it. Links take the link colour.' },
+      ],
+    },
+  },
+  {
+    id: 'prose', name: 'Prose', group: 'Display', example: 'prose',
+    summary: 'Long-form text, like a privacy page or terms: plain headings, paragraphs and lists, at a readable width.',
+    js: null,
+    use: ['Pages that are mostly text.', 'Plain elements inside: h1 to h3, p, ul, ol, a. No classes needed.'],
+    avoid: ['Using it for app screens: they are built from components.'],
+    a11y: ['Keep the heading order: one h1, then h2 for each part.', 'Links take the link colour and stay underlined.'],
+    api: {
+      'Elements and classes': [
+        { name: '.ds-prose', values: 'h1, h2, h3, p, ul, ol, a', description: 'The wrapper. Limits the line length to about 42em and spaces its children. Styles only its own plain children, so a component inside it (like ds-steps) keeps its look.' },
+      ],
+    },
+  },
+  {
     id: 'app-shell', name: 'App shell', group: 'Layout', example: 'app-shell',
     summary: 'The frame of a dashboard: a sidebar of icon links, a top bar with the page title and actions, and the main area. Below 860px the sidebar becomes a drawer.',
     js: { import: "import '@nyt87/ui/menu'", size: '0.5 KB' },

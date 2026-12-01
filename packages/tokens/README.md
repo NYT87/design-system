@@ -33,4 +33,4 @@ Next steps once adopted in two or more projects: extract duplicated components i
 import { defineTheme, checkTheme } from '@nyt87/tokens/theme';
 const { css, failures } = defineTheme({ name: 'acme', light: { accent: '#0a5ad4' }, dark: { accent: '#5aa2ff', 'on-accent': '#08111c' } });
 ```
-Add `css` to the app and set `<html data-accent="acme">`. `failures` lists any pair below WCAG. Fonts are not bundled in the CSS: load Space Grotesk, Manrope and JetBrains Mono yourself (the docs site self-hosts them with `@fontsource-variable/*`); the stacks fall back to system fonts.
+Add `css` to the app and set `<html data-accent="acme">`. `failures` lists any pair below WCAG. Fonts are not bundled in the CSS: load Space Grotesk, Manrope and JetBrains Mono yourself (the docs site self-hosts them with `@fontsource-variable/*`); the stacks fall back to system fonts. The brand faces have no Hangul: a product with Korean text also loads Pretendard (the `pretendard` package), which the heading and body stacks name next.

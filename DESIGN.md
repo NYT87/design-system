@@ -24,7 +24,7 @@ Applies to every product. A project's own `DESIGN.md` may only add rules, or ove
 - Icons take the text colour (`currentColor`) through a token, never a hex value. Next to a label they are `aria-hidden`; on their own they need `aria-label`. Never rely on an icon's colour or shape alone for status.
 
 ## Brand and accent
-The base identity is the nyt87 brand: warm-white (light) and graphite (dark) surfaces, Signal Orange for actions and emphasis, Console Teal for links, Space Grotesk for headings and buttons, Manrope for body text, JetBrains Mono for identifiers. Where the brand guideline's focus ring (`#f47f46`) is below 3:1 on the light background, `--ring` uses the darker orange in light mode.
+The base identity is the nyt87 brand: warm-white (light) and graphite (dark) surfaces, Signal Orange for actions and emphasis, Console Teal for links, Space Grotesk for headings and buttons, Manrope for body text, JetBrains Mono for identifiers. Korean text uses Pretendard, next in both stacks, and breaks between words (`word-break: keep-all`). Where the brand guideline's focus ring (`#f47f46`) is below 3:1 on the light background, `--ring` uses the darker orange in light mode.
 
 A product may change the accent family only (`accent`, `on-accent`, `accent-ink`, `ring`): set `<html data-accent="green">` (built-in presets: `green`, `blue`) or define its own with `defineTheme` (see the Theming page). Surfaces, text, links and status colours stay the same so products still read as one family.
 

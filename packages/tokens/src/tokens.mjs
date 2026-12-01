@@ -70,10 +70,12 @@ export const accents = {
 };
 
 // Theme-independent tokens.
+// Each face by the name @fontsource-variable registers ('… Variable') and its plain name.
+// Pretendard after the brand faces: they have no Hangul, so Korean text falls through to it (each product loads it).
 export const base = {
-  'font-heading': "'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-  'font-sans': "'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-  'font-mono': "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+  'font-heading': "'Space Grotesk Variable', 'Space Grotesk', 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  'font-sans': "'Manrope Variable', 'Manrope', 'Pretendard Variable', Pretendard, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  'font-mono': "'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
   'weight-heading': '500',
   'tracking-heading': '-0.03em',
   'text-xs': '0.75rem',
