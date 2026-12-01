@@ -184,11 +184,11 @@
 
 /* ---------- Brand typography: headings and buttons use the heading face ---------- */
 .ds-btn, .ds-card__title, .ds-modal__title, .ds-empty__title, .ds-alert__title, .ds-tabs__tab, .ds-stat__num, .ds-brand, .ds-footer__heading,
-.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose :is(h1, h2, h3) {
+.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose > :is(h1, h2, h3) {
   font-family: var(--font-heading);
 }
 .ds-card__title, .ds-modal__title, .ds-empty__title,
-.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose :is(h1, h2, h3) { font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
+.ds-hero__title, .ds-section__title, .ds-features__title, .ds-steps__title, .ds-prose > :is(h1, h2, h3) { font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading); }
 
 /* ---------- Layout helpers ---------- */
 /* --max-width is the width of the content itself; the page gutter sits outside it, so content lines up with page sections. */
@@ -275,11 +275,12 @@
 .ds-prose > * { margin: 0; }
 .ds-prose > * + * { margin-top: var(--space-4); }
 .ds-prose > :is(h2, h3) { margin-top: var(--space-6); line-height: var(--leading-tight); }
-.ds-prose h1 { font-size: clamp(var(--text-3xl), 6vw, calc(var(--text-4xl) * 1.5)); line-height: var(--leading-tight); }
-.ds-prose h2 { font-size: var(--text-2xl); }
-.ds-prose h3 { font-size: var(--text-lg); }
-.ds-prose :is(ul, ol) { padding-left: 1.25em; }
-.ds-prose a { color: var(--link); }
+/* Only its own plain children: a component placed inside (like ds-steps) keeps its styles. */
+.ds-prose > h1 { font-size: clamp(var(--text-3xl), 6vw, calc(var(--text-4xl) * 1.5)); line-height: var(--leading-tight); }
+.ds-prose > h2 { font-size: var(--text-2xl); }
+.ds-prose > h3 { font-size: var(--text-lg); }
+.ds-prose > :is(ul, ol):not([class]) { padding-left: 1.25em; }
+.ds-prose a:not([class]) { color: var(--link); }
 
 /* ---------- Dashboard kit ---------- */
 

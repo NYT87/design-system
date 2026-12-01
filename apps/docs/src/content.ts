@@ -114,7 +114,7 @@ export const components: ComponentDoc[] = [
     a11y: ['Keep the heading order: one h1, then h2 for each part.', 'Links take the link colour and stay underlined.'],
     api: {
       'Elements and classes': [
-        { name: '.ds-prose', values: 'h1, h2, h3, p, ul, ol, a', description: 'The wrapper. Limits the line length to about 42em and spaces its children.' },
+        { name: '.ds-prose', values: 'h1, h2, h3, p, ul, ol, a', description: 'The wrapper. Limits the line length to about 42em and spaces its children. Styles only its own plain children, so a component inside it (like ds-steps) keeps its look.' },
       ],
     },
   },
