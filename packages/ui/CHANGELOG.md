@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.2.4](https://github.com/NYT87/design-system/compare/ui-v0.2.3...ui-v0.2.4) (2026-12-01)
+
+
+### Features
+
+* product site sections and a Korean font fallback ([f8b5377](https://github.com/NYT87/design-system/commit/f8b5377fba183fdda217f06d1d2aa7aad8636029))
+* **ui:** product site sections: hero, section, feature list, steps, prose ([fbc1c89](https://github.com/NYT87/design-system/commit/fbc1c8975c4af0e7d27edaec2c04c0005715ec9f))
+
+
+### Bug Fixes
+
+* **ui:** prose styles only its own plain children and links ([ee87de2](https://github.com/NYT87/design-system/commit/ee87de27578180a13cb1dc21f6fe28f3ec64e58c))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @nyt87/tokens bumped from >=0.1.2 to >=0.1.3
+
 ## [0.2.3](https://github.com/NYT87/design-system/compare/ui-v0.2.2...ui-v0.2.3) (2026-11-26)
 
 
