@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.3](https://github.com/NYT87/design-system/compare/ui-v0.3.2...ui-v0.3.3) (2026-12-02)
+
+
+### Features
+
+* **ui:** add the title bar, inline confirmation, button list rows and plain disclosure; keep a button segment's own spans their width ([5a127fa](https://github.com/NYT87/design-system/commit/5a127faed504f6aa3e46f2d5fe1be08d9c1332c5))
+* **ui:** title bar, inline confirmation, button list rows, plain disclosure; fix button segment spans ([114f594](https://github.com/NYT87/design-system/commit/114f594f31e737e35655f31616a0ca2f00cc203a))
+
 ## [0.3.2](https://github.com/NYT87/design-system/compare/ui-v0.3.1...ui-v0.3.2) (2026-12-02)
 
 
