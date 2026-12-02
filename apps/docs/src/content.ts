@@ -177,6 +177,7 @@ export const components: ComponentDoc[] = [
         { name: 'details.ds-disclosure', values: 'open (optional)', description: 'The section.' },
         { name: 'summary', values: '', description: 'Its label, with a chevron that turns when open.' },
         { name: '.ds-disclosure__body', values: '', description: 'The content, padded to line up with the label.' },
+        { name: 'ds-disclosure--plain', values: 'on the details', description: 'No frame: for a disclosure in the page\'s flow whose content brings its own cards.' },
       ]),
     },
   },
@@ -190,6 +191,37 @@ export const components: ComponentDoc[] = [
     api: {
       'Action bar': modifiers([
         { name: '.ds-actionbar', values: '', description: 'The bar; its children stack with a small gap.' },
+      ]),
+    },
+  },
+  {
+    id: 'title-bar', name: 'Title bar', group: 'Navigation', example: 'title-bar',
+    summary: 'The top of a phone app\'s screen: the brand or a back link, the title centred with a line under it, and icon buttons.',
+    js: null,
+    use: ['One per screen, usually sticky at the top.', 'The line under the title names the context (a workspace); make it a button when it opens a picker.'],
+    avoid: ['More than two or three trailing icons: move the rest into a menu or settings.'],
+    a11y: ['The title is the screen\'s h1.', 'Icon buttons need aria-label; the current screen\'s has aria-current="page".', 'A short button under the title still gets a 44px tap target.'],
+    api: {
+      'Title bar': modifiers([
+        { name: 'header.ds-titlebar', values: '', description: 'Three columns: lead, main, trail.' },
+        { name: '.ds-titlebar__lead', values: '', description: 'The brand or a back link, on the left.' },
+        { name: '.ds-titlebar__main', values: 'h1.ds-titlebar__title + .ds-titlebar__sub', description: 'The centred title and the line under it (span, or button to open a picker).' },
+        { name: '.ds-titlebar__trail', values: 'icon-only ds-btn', description: 'Icon buttons on the right.' },
+      ]),
+    },
+  },
+  {
+    id: 'inline-confirm', name: 'Inline confirmation', group: 'Overlays', example: 'inline-confirm',
+    summary: 'The question that takes a button\'s place before it acts, with Cancel and the action: no dialog on a phone.',
+    js: null,
+    use: ['Actions that can\'t be taken back, asked where they were tapped: "Refuse this draft?".', 'The action repeats the verb ("Refuse"), Cancel comes first.', 'ds-confirm--go for an action that is safe but final (approve and publish).'],
+    avoid: ['Several questions open at once.'],
+    a11y: ['role="alertdialog" with aria-label: the question is announced.', 'Move the focus to Cancel when it opens, and back to the button when it closes.'],
+    api: {
+      'Inline confirmation': modifiers([
+        { name: 'div.ds-confirm', values: 'role="alertdialog" aria-label', description: 'The question, in the danger colour. Add ds-confirm--go for the accent.' },
+        { name: 'p.ds-confirm__text', values: '', description: 'What will happen.' },
+        { name: '.ds-confirm__actions', values: 'Cancel, then the action', description: 'The buttons, sharing the width.' },
       ]),
     },
   },
@@ -421,6 +453,7 @@ export const components: ComponentDoc[] = [
         { name: 'ds-list__item--ok | --warn | --danger', values: 'with ds-list--cards', description: 'The state as the card\'s border colour; say the state in words too (the meta line or a label).' },
         { name: 'span.ds-tabbar__icon', values: 'icon + span.ds-count', description: 'An icon with a count on its corner. Say the count in the item\'s label too (aria-label).' },
         { name: 'ds-sheet--adaptive', values: 'with ds-sheet--bottom', description: 'A bottom sheet on phones, a centred dialog (at most 45rem) from 64rem wide.' },
+        { name: 'button.ds-list__link', values: 'aria-current="true" on the current one', description: 'A row that acts rather than goes somewhere (pick a workspace). In ds-list--cards the current one takes the accent border.' },
       ]),
     },
   },
