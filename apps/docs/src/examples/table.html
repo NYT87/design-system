@@ -11,3 +11,17 @@
     </tbody>
   </table>
 </div>
+
+<!-- Stacked on a phone: each cell names its column in data-label -->
+<div class="ds-table-wrap" role="region" aria-label="Members" tabindex="0" style="margin-top: 1rem">
+  <table class="ds-table ds-table--wrap ds-table--stack">
+    <caption class="ds-sr-only">Members</caption>
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Note</th><th scope="col"><span class="ds-sr-only">Actions</span></th></tr>
+    </thead>
+    <tbody>
+      <tr><td data-label="Name">Ada</td><td data-label="Role">Owner</td><td data-label="Note">Signs in with a passkey on two devices.</td><td><button class="ds-btn ds-btn--quiet-danger ds-btn--sm" type="button">Remove</button></td></tr>
+      <tr><td data-label="Name">Eda</td><td data-label="Role">Editor</td><td data-label="Note">Invited, not joined yet.</td><td><button class="ds-btn ds-btn--quiet-danger ds-btn--sm" type="button">Remove</button></td></tr>
+    </tbody>
+  </table>
+</div>

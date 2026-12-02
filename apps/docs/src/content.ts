@@ -361,11 +361,14 @@ export const components: ComponentDoc[] = [
     js: null,
     use: ['One primary button per view or dialog.', 'Verbs for labels: "Save", "Import file", not "OK".', 'Use danger only for destructive, irreversible actions; danger-outline for the same action when it is not the main one (a row or toolbar).'],
     avoid: ['A <button> to navigate: use a link.', 'Several primary buttons side by side.', 'Disabling without saying why nearby.'],
-    a11y: ['Always write type="button" outside a form, so it never submits by accident.', 'Loading: set aria-busy="true" and disabled, and keep the label so the width does not jump.', 'An icon-only button needs aria-label.', 'ds-btn--lg is 44px: use it on touch layouts.'],
+    a11y: ['Always write type="button" outside a form, so it never submits by accident.', 'Loading: set aria-busy="true" and disabled, and keep the label so the width does not jump.', 'An icon-only button needs aria-label.', 'ds-btn--lg is 44px; where the pointer is a finger, --sm and --md grow to 44px too.'],
     api: {
       'Button': modifiers([
         { name: '.ds-btn', values: '', description: 'Required base class.' },
         { name: 'variant', values: 'ds-btn--primary | --secondary | --ghost | --danger | --danger-outline', description: 'Visual weight.' },
+        { name: 'ds-btn--link', values: '', description: 'A text action in the link colour, for a sentence or a table row ("Edit", "Copy").' },
+        { name: 'ds-btn--quiet-danger', values: '', description: 'A destructive row action that reads as muted text and turns red when pointed at or focused. Confirm it in a dialog that carries the red.' },
+        { name: 'ds-btn--inline', values: 'with --link', description: 'No height or padding: sits inside a line of text.' },
         { name: 'size', values: 'ds-btn--sm | --md | --lg', description: '32px, 40px or 44px tall.' },
         { name: 'ds-btn--icon-only', values: '', description: 'A square button for one icon. Needs aria-label.' },
         { name: 'ds-btn--floating', values: 'with ds-btn--icon-only ds-btn--lg', description: 'A raised, round button that sits over content such as a map.' },
@@ -492,7 +495,7 @@ export const components: ComponentDoc[] = [
     summary: 'A styled native table inside a horizontal scroller.',
     js: null,
     use: ['Use <th scope="col"> and <th scope="row">.', 'Add class "ds-num" to numeric cells to right-align them.'],
-    avoid: ['Layout tables.', 'Hiding columns on mobile: let it scroll.'],
+    avoid: ['Layout tables.', 'Hiding columns on mobile: let it scroll, or stack the rows with ds-table--stack.'],
     a11y: ['The <caption> names the table; use class "ds-sr-only" to hide it visually but keep it for screen readers.', 'The scroller is focusable (tabindex="0") so keyboard users can scroll it, and has role="region" with a label.'],
     api: {
       'Table': modifiers([
@@ -500,6 +503,8 @@ export const components: ComponentDoc[] = [
         { name: 'table.ds-table', values: '', description: 'The table.' },
         { name: 'caption.ds-sr-only | .ds-table__caption', values: '', description: 'Hidden or visible caption.' },
         { name: '.ds-num', values: 'on th or td', description: 'Right-aligned, tabular numbers.' },
+        { name: 'ds-table--wrap', values: 'on table', description: 'Cells wrap and align to the top, for tables of sentences.' },
+        { name: 'ds-table--stack', values: 'on table; data-label on each cell', description: 'Under 40rem each row stacks into "label: value" lines; the header row stays for screen readers.' },
       ]),
     },
   },
@@ -567,7 +572,7 @@ export const components: ComponentDoc[] = [
     summary: 'Switch between sibling panels of the same page.',
     js: { import: "import '@nyt87/ui/tabs'", size: '0.5 KB' },
     use: ['Two to six tabs with short labels.', 'Write the initial state in the markup: the selected tab, tabindex="-1" on the others, hidden on the other panels.'],
-    avoid: ['Tabs that change the URL or page: use links.', 'Hiding content the user must see.'],
+    avoid: ['Tabs that change the URL or page: use links (see Links as tabs).', 'Hiding content the user must see.'],
     a11y: ['The full WAI-ARIA tabs pattern: arrow keys, Home and End; only the active tab is in the tab order.', 'Each panel is labelled by its tab.'],
     api: {
       'Markup': modifiers([
@@ -575,6 +580,9 @@ export const components: ComponentDoc[] = [
         { name: '[role=tablist].ds-tabs__list', values: 'aria-label', description: 'The tab list.' },
         { name: 'button[role=tab].ds-tabs__tab', values: 'id, aria-controls, aria-selected, tabindex', description: 'One tab.' },
         { name: '[role=tabpanel].ds-tabs__panel', values: 'id, aria-labelledby, tabindex="0", hidden', description: 'One panel.' },
+      ]),
+      'Links as tabs': modifiers([
+        { name: 'nav > .ds-tabs__list > a.ds-tabs__tab', values: 'aria-current="page" on the current one', description: 'Sections of a page that each have their own URL. No tabs.js and no tab roles: they are links.' },
       ]),
       'Event': modifiers([
         { name: 'ds-tab-change', values: 'detail.id', description: 'Fired on the chosen tab (and bubbles).' },
