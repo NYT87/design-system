@@ -361,7 +361,7 @@ export const components: ComponentDoc[] = [
     js: null,
     use: ['One primary button per view or dialog.', 'Verbs for labels: "Save", "Import file", not "OK".', 'Use danger only for destructive, irreversible actions; danger-outline for the same action when it is not the main one (a row or toolbar).'],
     avoid: ['A <button> to navigate: use a link.', 'Several primary buttons side by side.', 'Disabling without saying why nearby.'],
-    a11y: ['Always write type="button" outside a form, so it never submits by accident.', 'Loading: set aria-busy="true" and disabled, and keep the label so the width does not jump.', 'An icon-only button needs aria-label.', 'ds-btn--lg is 44px; where the pointer is a finger, --sm and --md grow to 44px too.'],
+    a11y: ['Always write type="button" outside a form, so it never submits by accident.', 'Loading: set aria-busy="true" and disabled, and keep the label so the width does not jump.', 'To say why a button can\'t act, use aria-disabled="true" instead of disabled: it looks the same but still takes the click.', 'An icon-only button needs aria-label.', 'ds-btn--lg is 44px; where the pointer is a finger, --sm and --md grow to 44px too.'],
     api: {
       'Button': modifiers([
         { name: '.ds-btn', values: '', description: 'Required base class.' },
