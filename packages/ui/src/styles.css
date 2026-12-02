@@ -115,6 +115,17 @@
 .ds-seg--sm .ds-seg__item span { min-height: 1.6rem; padding: 0 var(--space-2); font-size: var(--text-xs); }
 .ds-seg__item:hover span { color: var(--fg); }
 .ds-seg__item input:checked + span { background: var(--bg-raised); color: var(--fg); box-shadow: var(--shadow-sm); }
+/* Or <button aria-pressed> items, when a choice acts at once (a filter): the button is the item, its text the label. */
+button.ds-seg__item { align-items: center; justify-content: center; min-height: 2rem; padding: 0 var(--space-3); font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--fg-muted); background: none; border: 0; }
+button.ds-seg__item:hover { color: var(--fg); }
+button.ds-seg__item[aria-pressed='true'] { background: var(--bg-raised); color: var(--fg); box-shadow: var(--shadow-sm); }
+button.ds-seg__item:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* Block: the full width, the items sharing it. Grid: rows of --ds-seg-cols (3) items, for longer sets. */
+.ds-seg--block { display: flex; width: 100%; }
+.ds-seg--block .ds-seg__item { flex: 1; }
+.ds-seg--block .ds-seg__item span { flex: 1; justify-content: center; }
+.ds-seg--grid { display: grid; grid-template-columns: repeat(var(--ds-seg-cols, 3), minmax(0, 1fr)); width: 100%; }
+.ds-seg--grid .ds-seg__item span { flex: 1; justify-content: center; }
 
 /* ---------- Card ---------- */
 .ds-card { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-lg); }
@@ -342,6 +353,11 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 .ds-sheet.ds-sheet--bottom { margin: auto 0 0; width: 100vw; height: fit-content; max-height: 85dvh; }
 .ds-sheet.ds-sheet--bottom .ds-modal__panel { height: auto; max-height: 85dvh; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); }
 .ds-sheet--bottom[open] .ds-modal__panel { animation: ds-sheet-up var(--duration-base) var(--ease); }
+/* Adaptive: a bottom sheet on a phone, a centred dialog of at most 45rem where the screen is wide */
+@media (min-width: 64rem) {
+  .ds-sheet--adaptive.ds-sheet--bottom { margin: auto; width: min(45rem, 100vw - 2rem); }
+  .ds-sheet--adaptive.ds-sheet--bottom .ds-modal__panel { border-radius: var(--radius-lg); border-width: 1px; padding-bottom: 0; }
+}
 @keyframes ds-sheet-up { from { transform: translateY(100%); } }
 @media (prefers-reduced-motion: reduce) { .ds-sheet--bottom[open] .ds-modal__panel { animation: none; } }
 
@@ -366,6 +382,11 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 .ds-chip__action:hover { background: var(--bg-sunken); color: var(--fg); }
 .ds-chip--pending { border-style: dashed; }
 .ds-chip--pending .ds-chip__label { color: var(--fg-muted); }
+/* A chip that is itself a button: one that acts (a suggested time), or a toggle with aria-pressed (a pick of several). */
+button.ds-chip { font: inherit; font-size: var(--text-sm); cursor: pointer; padding-right: var(--space-3); }
+button.ds-chip:hover { background: var(--bg-sunken); }
+button.ds-chip:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+button.ds-chip[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--bg-raised)); font-weight: 600; }
 
 /* List rows: a lead (dot or icon), a title with a meta line, and a trailing action or chevron. */
 .ds-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
@@ -380,12 +401,30 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 .ds-list__title { font-weight: 600; overflow-wrap: anywhere; }
 .ds-list__meta { color: var(--fg-muted); font-size: var(--text-sm); overflow-wrap: anywhere; }
 .ds-list__trail { flex: none; display: inline-flex; align-items: center; gap: var(--space-1); color: var(--fg-muted); font-size: var(--text-sm); }
+/* Cards: each row its own bordered card, for lists of things that each carry a state. A tone colours the border
+   (1.5px), so the state reads without a badge: ok, warn or danger. */
+.ds-list--cards { display: grid; gap: var(--space-2); border-top: 0; }
+.ds-list--cards .ds-list__item { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-md); padding-inline: var(--space-3); }
+.ds-list--cards .ds-list__item:has(> .ds-list__link) { padding: 0; }
+.ds-list--cards .ds-list__link { padding: var(--space-2) var(--space-3); }
+.ds-list__item--ok, .ds-list__item--warn, .ds-list__item--danger { border-width: 1.5px; }
+.ds-list--cards .ds-list__item--ok { border-color: var(--ok); }
+.ds-list--cards .ds-list__item--warn { border-color: var(--warn); }
+.ds-list--cards .ds-list__item--danger { border-color: var(--danger); }
 
 /* Tab bar: the bottom navigation of a phone app. The app decides where it sits (usually fixed to the bottom). */
 .ds-tabbar { display: flex; background: var(--bg-raised); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
 .ds-tabbar__item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; min-height: 3.5rem; padding: var(--space-1); color: var(--fg-muted); font-size: var(--text-xs); font-weight: 600; text-decoration: none; }
 .ds-tabbar__item .ds-icon { width: 1.5rem; height: 1.5rem; }
 .ds-tabbar__item[aria-current='page'] { color: var(--accent-ink); }
+/* An item's icon with a count on its corner (wrap the icon and a .ds-count in .ds-tabbar__icon) */
+.ds-tabbar__icon { position: relative; display: inline-flex; }
+
+/* Count: a small number on an icon (waiting items, unread comments). Put the number in the item's label too: the
+   bubble is aria-hidden. Inside a positioned parent (.ds-tabbar__icon, a ds-btn) it sits on the top-right corner. */
+.ds-count { display: inline-block; min-width: 1.125rem; height: 1.125rem; padding: 0 0.3rem; border-radius: var(--radius-full); background: var(--warn); color: var(--on-status); font-size: 0.75rem; font-weight: 700; line-height: 1.125rem; text-align: center; font-variant-numeric: tabular-nums; box-sizing: border-box; }
+.ds-tabbar__icon .ds-count, .ds-btn .ds-count { position: absolute; top: -0.35rem; right: -0.6rem; }
+.ds-btn:has(> .ds-count) { position: relative; }
 
 /* Search field: a text input with a search icon, and a clear button once it has text. */
 .ds-search { position: relative; display: flex; align-items: center; }
@@ -415,6 +454,20 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 .ds-details dd { grid-column: 1; margin: 0; overflow-wrap: anywhere; }
 /* A <dd>: the only valid child of a row besides <dt>. Two classes, to beat ".ds-details dd". */
 .ds-details .ds-details__action { grid-column: 2; grid-row: 1 / span 2; }
+
+/* Disclosure: a <details> that opens in place (recent activity, an item's technical key); the summary is the label. */
+.ds-disclosure { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.ds-disclosure > summary { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding: 0 var(--space-3); font-weight: 600; cursor: pointer; list-style: none; border-radius: inherit; }
+.ds-disclosure > summary::-webkit-details-marker { display: none; }
+.ds-disclosure > summary::before { content: ''; flex: none; width: 0.45rem; height: 0.45rem; border: solid var(--fg-muted); border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform var(--duration-fast) var(--ease); }
+.ds-disclosure[open] > summary::before { transform: rotate(45deg); }
+.ds-disclosure > summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.ds-disclosure__body { padding: 0 var(--space-3) var(--space-3); }
+@media (prefers-reduced-motion: reduce) { .ds-disclosure > summary::before { transition: none; } }
+
+/* Action bar: the screen's main action, fixed to the bottom of a phone screen above the safe area. Leave room under
+   the content for it (padding-bottom on the page). */
+.ds-actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--bg-raised); border-top: 1px solid var(--border); }
 
 /* Colour swatches: a choice of colours as radio buttons. Each swatch sets --ds-swatch. */
 .ds-swatches { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
@@ -504,7 +557,7 @@ button.ds-swatch:focus-visible .ds-swatch__dot { outline: 2px solid var(--ring);
 
 /* Touch: where the pointer is a finger, controls are at least 44px (--tap-min) tall; ds-btn--lg already is */
 @media (pointer: coarse) {
-  .ds-btn--sm, .ds-btn--md, .ds-control, .ds-tabs__tab { min-height: var(--tap-min); }
+  .ds-btn--sm, .ds-btn--md, .ds-control, .ds-tabs__tab, .ds-seg__item span, button.ds-seg__item { min-height: var(--tap-min); }
   .ds-btn--icon-only.ds-btn--sm, .ds-btn--icon-only.ds-btn--md { width: var(--tap-min); }
   .ds-btn--inline { min-height: 0; }
 }
