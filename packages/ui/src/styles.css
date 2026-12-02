@@ -486,7 +486,7 @@ button.ds-swatch:focus-visible .ds-swatch__dot { outline: 2px solid var(--ring);
 
 /* App shell: sidebar + top bar + main. Below 860px the sidebar becomes a drawer opened by .ds-app__toggle (needs @nyt87/ui/menu). */
 .ds-app { --app-sidebar: 15rem; display: grid; grid-template-columns: var(--app-sidebar) minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: 'side bar' 'side main'; min-height: var(--app-height, 100dvh); background: var(--bg); color: var(--fg); }
-.ds-app__sidebar { grid-area: side; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-3); background: var(--bg-raised); border-right: 1px solid var(--border); position: sticky; top: 0; height: var(--app-height, 100dvh); overflow-y: auto; }
+.ds-app__sidebar { grid-area: side; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-3); background: var(--bg-raised); border-right: 1px solid var(--border); position: sticky; top: 0; height: var(--app-height, 100dvh); overflow-y: auto; box-sizing: border-box; }
 .ds-app__bar { grid-area: bar; display: flex; align-items: center; gap: var(--space-3); min-height: var(--nav-height); padding: 0 var(--space-5); border-bottom: 1px solid var(--border); background: var(--bg); position: sticky; top: 0; z-index: 20; }
 .ds-app__title { margin: 0; font-size: var(--text-lg); font-weight: 700; }
 .ds-app__bar-actions { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
