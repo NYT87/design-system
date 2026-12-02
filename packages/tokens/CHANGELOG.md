@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.5](https://github.com/NYT87/design-system/compare/tokens-v0.1.4...tokens-v0.1.5) (2026-12-02)
+
+
+### Features
+
+* bongsu-app theme and the components the Bongsu dashboard needs ([4caadc4](https://github.com/NYT87/design-system/commit/4caadc416a96a67a3d854f8bdee2d20dbedbaf96))
+* **tokens:** add the bongsu-app theme, the Bongsu app's slate and Go Green ([13be63d](https://github.com/NYT87/design-system/commit/13be63d978a83be591e4b86edaa37718d422d0d4))
+
 ## [0.1.4](https://github.com/NYT87/design-system/compare/tokens-v0.1.3...tokens-v0.1.4) (2026-12-01)
 
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.3.1](https://github.com/NYT87/design-system/compare/ui-v0.3.0...ui-v0.3.1) (2026-12-02)
+
+
+### Features
+
+* bongsu-app theme and the components the Bongsu dashboard needs ([4caadc4](https://github.com/NYT87/design-system/commit/4caadc416a96a67a3d854f8bdee2d20dbedbaf96))
+* **ui:** add link and quiet-danger buttons, wrapping and stacked tables, link tabs, 44px touch targets ([b084c33](https://github.com/NYT87/design-system/commit/b084c33f2104aee92d3b88bbfc4c4d5e9aa8d45b))
+* **ui:** hidden icons stay hidden, and a notch-safe container ([e10ca9c](https://github.com/NYT87/design-system/commit/e10ca9ce2f2e17d234ae6b7e02445e8fd18728c2))
+* **ui:** hidden icons stay hidden, and a notch-safe container ([be6d6ed](https://github.com/NYT87/design-system/commit/be6d6eddcaae8c7b0ea8bbbd7af59596793530ce))
+* **ui:** style aria-disabled buttons like disabled ones ([e8e2e0b](https://github.com/NYT87/design-system/commit/e8e2e0bcc78539b888c316bb5bb9412065401bf0))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @nyt87/tokens bumped from >=0.1.4 to >=0.1.5
+
 ## [0.3.0](https://github.com/NYT87/design-system/compare/ui-v0.2.8...ui-v0.3.0) (2026-12-01)
 
 
