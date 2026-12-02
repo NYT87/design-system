@@ -21,6 +21,8 @@
 
 /* ---------- Icons (the sprite and helper come from @nyt87/icons) ---------- */
 .ds-icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.25em; }
+/* The browser hides [hidden] HTML elements only, not SVG ones, so a button that swaps two icons needs this. */
+.ds-icon[hidden] { display: none; }
 .ds-icon--sm { width: 1rem; height: 1rem; }
 .ds-icon--lg { width: 1.5rem; height: 1.5rem; }
 .ds-icon--xl { width: 2rem; height: 2rem; }
@@ -220,7 +222,7 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 
 /* ---------- Layout helpers ---------- */
 /* --max-width is the width of the content itself; the page gutter sits outside it, so content lines up with page sections. */
-.ds-container { width: 100%; max-width: calc(var(--max-width) + var(--page-gutter) * 2); margin-inline: auto; padding-inline: var(--page-gutter); box-sizing: border-box; }
+.ds-container { width: 100%; max-width: calc(var(--max-width) + var(--page-gutter) * 2); margin-inline: auto; padding-left: max(var(--page-gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--page-gutter), env(safe-area-inset-right, 0px)); box-sizing: border-box; }
 .ds-skip { position: absolute; left: var(--space-3); top: -5rem; z-index: 100; padding: var(--space-2) var(--space-4); background: var(--bg-raised); color: var(--fg); border: 2px solid var(--ring); border-radius: var(--radius-md); font-weight: 600; text-decoration: none; }
 .ds-skip:focus { top: var(--space-3); }
 

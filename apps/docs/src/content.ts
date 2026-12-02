@@ -28,7 +28,7 @@ export const components: ComponentDoc[] = [
     api: {
       'Elements and classes': [
         { name: 'header.ds-header', values: '+ ds-header--sticky', description: 'The bar. Sticky keeps it at the top while scrolling.' },
-        { name: '.ds-container', values: '', description: 'Centres content at --max-width with the page gutter.' },
+        { name: '.ds-container', values: '', description: 'Centres content at --max-width with the page gutter, kept clear of a notch in landscape.' },
         { name: 'a.ds-brand', values: 'with .ds-brand__mark, .ds-brand__name', description: 'Logo lockup. The mark is decorative.' },
         { name: 'nav.ds-header__nav', values: 'a.ds-header__link', description: 'Desktop navigation, hidden below 830px.' },
         { name: '.ds-header__actions', values: '', description: 'Always-visible controls on the right.' },
@@ -372,7 +372,7 @@ export const components: ComponentDoc[] = [
         { name: 'size', values: 'ds-btn--sm | --md | --lg', description: '32px, 40px or 44px tall.' },
         { name: 'ds-btn--icon-only', values: '', description: 'A square button for one icon. Needs aria-label.' },
         { name: 'ds-btn--floating', values: 'with ds-btn--icon-only ds-btn--lg', description: 'A raised, round button that sits over content such as a map.' },
-        { name: 'svg.ds-icon', values: 'aria-hidden="true"', description: 'A decorative icon before the label, from @nyt87/icons. An icon-only button still needs aria-label.' },
+        { name: 'svg.ds-icon', values: 'aria-hidden="true"', description: 'A decorative icon before the label, from @nyt87/icons. An icon-only button still needs aria-label. The hidden attribute hides one, so a toggle can hold two icons and show one.' },
         { name: 'span.ds-spinner', values: 'inside a busy button', description: 'Shows progress while aria-busy.' },
       ]),
     },
