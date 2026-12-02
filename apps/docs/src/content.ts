@@ -371,6 +371,7 @@ export const components: ComponentDoc[] = [
         { name: 'ds-btn--inline', values: 'with --link', description: 'No height or padding: sits inside a line of text.' },
         { name: 'size', values: 'ds-btn--sm | --md | --lg', description: '32px, 40px or 44px tall.' },
         { name: 'ds-btn--icon-only', values: '', description: 'A square button for one icon. Needs aria-label.' },
+        { name: 'ds-btn--block', values: '', description: 'Full width of its container: the one main action at the foot of a phone screen or a sheet.' },
         { name: 'ds-btn--floating', values: 'with ds-btn--icon-only ds-btn--lg', description: 'A raised, round button that sits over content such as a map.' },
         { name: 'svg.ds-icon', values: 'aria-hidden="true"', description: 'A decorative icon before the label, from @nyt87/icons. An icon-only button still needs aria-label. The hidden attribute hides one, so a toggle can hold two icons and show one.' },
         { name: 'span.ds-spinner', values: 'inside a busy button', description: 'Shows progress while aria-busy.' },

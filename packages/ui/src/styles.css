@@ -46,6 +46,8 @@
 .ds-btn--icon-only.ds-btn--sm { width: 2rem; padding: 0; }
 .ds-btn--icon-only.ds-btn--md { width: 2.5rem; padding: 0; }
 .ds-btn--icon-only.ds-btn--lg { width: var(--tap-min); padding: 0; }
+/* Block: the full width of its container, for the one main action at the foot of a phone screen or a sheet */
+.ds-btn--block { display: flex; width: 100%; }
 
 .ds-btn--primary { background: var(--accent); color: var(--on-accent); }
 .ds-btn--primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--fg)); }
