@@ -39,4 +39,26 @@ export const bongsu = {
   },
 };
 
-export const themes = { gori, bongsu };
+/** Bongsu app: the creator app's and the dashboard's own palette (bongsu packages/web/src/tokens.css): slate neutrals
+ * and Go Green, the one signal for the primary action and "done". Light and dark follow the system, as the app does. */
+export const bongsuApp = {
+  name: 'bongsu-app',
+  light: {
+    bg: '#f8fafc', 'bg-raised': '#ffffff', 'bg-sunken': '#f1f5f9',
+    fg: '#0f172a', 'fg-muted': '#475569',
+    border: '#e2e8f0', 'border-strong': '#64748b',
+    accent: '#15803d', 'on-accent': '#ffffff', 'accent-ink': '#166534', ring: '#166534', link: '#166534',
+    ok: '#15803d', warn: '#b45309', danger: '#b91c1c', 'on-status': '#ffffff',
+    scrim: 'rgb(15 23 42 / 0.4)', shadow: 'rgb(15 23 42 / 0.12)',
+  },
+  dark: {
+    bg: '#0f172a', 'bg-raised': '#1e293b', 'bg-sunken': '#0b1222',
+    fg: '#e2e8f0', 'fg-muted': '#94a3b8',
+    border: '#334155', 'border-strong': '#64748b',
+    accent: '#22c55e', 'on-accent': '#052e16', 'accent-ink': '#4ade80', ring: '#4ade80', link: '#4ade80',
+    ok: '#4ade80', warn: '#fbbf24', danger: '#f87171', 'on-status': '#0f172a',
+    scrim: 'rgb(0 0 0 / 0.6)', shadow: 'rgb(0 0 0 / 0.45)',
+  },
+};
+
+export const themes = { gori, bongsu, 'bongsu-app': bongsuApp };

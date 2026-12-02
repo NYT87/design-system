@@ -55,7 +55,17 @@
 .ds-btn--danger:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 88%, var(--fg)); }
 .ds-btn--danger-outline { background: transparent; color: var(--danger); border-color: currentColor; }
 .ds-btn--danger-outline:hover:not(:disabled) { background: color-mix(in srgb, var(--danger) 10%, transparent); }
-.ds-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+/* Link: a text action in a sentence or a table row ("Edit", "Copy"), in the link colour. Quiet danger is a destructive
+   row action that reads as text until pointed at or focused ("Remove"); its confirmation dialog carries the red.
+   Inline drops the button's height and padding, to sit inside a line of text. */
+.ds-btn--link, .ds-btn--quiet-danger { background: none; padding-inline: var(--space-1); font-weight: 500; }
+.ds-btn--link { color: var(--link); }
+.ds-btn--link:hover:not(:disabled) { text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-btn--quiet-danger { color: var(--fg-muted); }
+.ds-btn--quiet-danger:hover:not(:disabled), .ds-btn--quiet-danger:focus-visible { color: var(--danger); }
+.ds-btn--inline { min-height: 0; padding: 0; font-size: inherit; vertical-align: baseline; }
+/* aria-disabled: looks disabled but still takes the click, so it can say why it can't act */
+.ds-btn:disabled, .ds-btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
 .ds-btn[aria-busy='true'] { cursor: progress; opacity: 0.8; }
 
 /* ---------- Field + controls ---------- */
@@ -149,7 +159,9 @@
 .ds-tabs__list { display: flex; gap: var(--space-1); border-bottom: 1px solid var(--border); overflow-x: auto; }
 .ds-tabs__tab { font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--fg-muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: var(--space-3) var(--space-4); min-height: 2.5rem; cursor: pointer; white-space: nowrap; }
 .ds-tabs__tab:hover { color: var(--fg); }
-.ds-tabs__tab[aria-selected='true'] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+.ds-tabs__tab[aria-selected='true'], .ds-tabs__tab[aria-current='page'] { color: var(--accent-ink); border-bottom-color: var(--accent); }
+/* Tabs that go to pages: links with aria-current="page", in a <nav> (no tabs.js) */
+a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: none; }
 .ds-tabs__panel { padding: var(--space-4) 0; }
 
 /* ---------- Table ---------- */
@@ -160,6 +172,20 @@
 .ds-table tbody tr:last-child > * { border-bottom: 0; }
 .ds-table tbody tr:hover { background: var(--bg-sunken); }
 .ds-table .ds-num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Wrap: cells wrap and sit at the top, for tables of sentences rather than figures */
+.ds-table--wrap th, .ds-table--wrap td { white-space: normal; vertical-align: top; }
+/* Stack: on a phone each row becomes a block of "label: value" lines, so no column is squeezed or scrolled sideways.
+   Give each cell data-label (its column's name); the header row stays for screen readers only. */
+@media (max-width: 40rem) {
+  .ds-table--stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ds-table--stack, .ds-table--stack tbody, .ds-table--stack tr, .ds-table--stack :is(td, th) { display: block; width: 100%; }
+  .ds-table--stack tr { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); }
+  .ds-table--stack tbody tr:last-child { border-bottom: 0; }
+  .ds-table.ds-table--stack :is(td, th) { border: 0; padding: var(--space-1) 0; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .ds-table--stack [data-label] { position: relative; }
+  .ds-table.ds-table--stack [data-label] { padding-left: 8rem; }
+  .ds-table--stack [data-label]::before { content: attr(data-label); position: absolute; left: 0; top: var(--space-1); width: 7.5rem; font-size: var(--text-xs); font-weight: 600; color: var(--fg-muted); }
+}
 .ds-table__caption { text-align: left; padding: var(--space-3) var(--space-4); font-weight: 700; }
 
 /* ---------- Stat ---------- */
@@ -471,3 +497,10 @@ button.ds-swatch:focus-visible .ds-swatch__dot { outline: 2px solid var(--ring);
 .ds-tip:hover .ds-tip__text, .ds-tip:focus-within .ds-tip__text { visibility: visible; opacity: 1; }
 .ds-tip--below .ds-tip__text { bottom: auto; top: calc(100% + 6px); }
 @media (prefers-reduced-motion: reduce) { .ds-tip__text { transition: none; } }
+
+/* Touch: where the pointer is a finger, controls are at least 44px (--tap-min) tall; ds-btn--lg already is */
+@media (pointer: coarse) {
+  .ds-btn--sm, .ds-btn--md, .ds-control, .ds-tabs__tab { min-height: var(--tap-min); }
+  .ds-btn--icon-only.ds-btn--sm, .ds-btn--icon-only.ds-btn--md { width: var(--tap-min); }
+  .ds-btn--inline { min-height: 0; }
+}
