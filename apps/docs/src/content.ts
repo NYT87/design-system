@@ -153,6 +153,47 @@ export const components: ComponentDoc[] = [
     },
   },
   {
+    id: 'count', name: 'Count', group: 'Display', example: 'count',
+    summary: 'A small number on an icon: items waiting for the person, unread comments.',
+    js: null,
+    use: ['Counts that ask for attention, shown from 1 (hide it at 0); cap it ("9+").'],
+    avoid: ['Totals that need no action: write them in the text.'],
+    a11y: ['The bubble is aria-hidden: put the number in the label of the tab or button it sits on.'],
+    api: {
+      'Count': modifiers([
+        { name: 'span.ds-count', values: 'aria-hidden="true"', description: 'The bubble. Inside .ds-tabbar__icon or a ds-btn it sits on the top-right corner.' },
+      ]),
+    },
+  },
+  {
+    id: 'disclosure', name: 'Disclosure', group: 'Display', example: 'disclosure',
+    summary: 'A section that opens in place: recent activity, a technical detail most people never need.',
+    js: null,
+    use: ['Secondary content under a clear label.'],
+    avoid: ['Hiding what the person must read or act on.'],
+    a11y: ['A native <details>/<summary>: Enter and Space open it, and its state is announced.'],
+    api: {
+      'Disclosure': modifiers([
+        { name: 'details.ds-disclosure', values: 'open (optional)', description: 'The section.' },
+        { name: 'summary', values: '', description: 'Its label, with a chevron that turns when open.' },
+        { name: '.ds-disclosure__body', values: '', description: 'The content, padded to line up with the label.' },
+      ]),
+    },
+  },
+  {
+    id: 'action-bar', name: 'Action bar', group: 'Layout', example: 'action-bar',
+    summary: 'The main action of a phone screen, fixed to the bottom edge above the safe area: approve, save, send.',
+    js: null,
+    use: ['One main action (ds-btn--block) and, above it, the line that says what it will do.', 'Leave room under the page\'s content for the bar.'],
+    avoid: ['More than one main action.', 'Using it with a tab bar in the same place: hide one, or stack them in the app\'s layout.'],
+    a11y: ['It stays in the reading order after the content it acts on.'],
+    api: {
+      'Action bar': modifiers([
+        { name: '.ds-actionbar', values: '', description: 'The bar; its children stack with a small gap.' },
+      ]),
+    },
+  },
+  {
     id: 'chip', name: 'Chip', group: 'Display', example: 'chip',
     summary: 'A compact label for something an item belongs to, like the lists a place is in. It can carry a colour dot, a second line and its own small actions.',
     js: null,
@@ -375,6 +416,11 @@ export const components: ComponentDoc[] = [
         { name: 'ds-btn--floating', values: 'with ds-btn--icon-only ds-btn--lg', description: 'A raised, round button that sits over content such as a map.' },
         { name: 'svg.ds-icon', values: 'aria-hidden="true"', description: 'A decorative icon before the label, from @nyt87/icons. An icon-only button still needs aria-label. The hidden attribute hides one, so a toggle can hold two icons and show one.' },
         { name: 'span.ds-spinner', values: 'inside a busy button', description: 'Shows progress while aria-busy.' },
+        { name: 'button.ds-chip', values: 'aria-pressed (optional)', description: 'A chip that is a button: one that acts (a suggested time), or a toggle with aria-pressed, the pressed ones picked.' },
+        { name: 'ds-list--cards', values: 'on the list', description: 'Each row its own bordered card, for items that each carry a state.' },
+        { name: 'ds-list__item--ok | --warn | --danger', values: 'with ds-list--cards', description: 'The state as the card\'s border colour; say the state in words too (the meta line or a label).' },
+        { name: 'span.ds-tabbar__icon', values: 'icon + span.ds-count', description: 'An icon with a count on its corner. Say the count in the item\'s label too (aria-label).' },
+        { name: 'ds-sheet--adaptive', values: 'with ds-sheet--bottom', description: 'A bottom sheet on phones, a centred dialog (at most 45rem) from 64rem wide.' },
       ]),
     },
   },
@@ -421,11 +467,14 @@ export const components: ComponentDoc[] = [
     js: null,
     use: ['Options that change the view in place.', 'Short labels (one or two words).'],
     avoid: ['More than five options: use a select.', 'Navigation between pages: use tabs or links.'],
-    a11y: ['A radiogroup of native radios: arrow keys move and select, with no script.', 'aria-label names the group.'],
+    a11y: ['A radiogroup of native radios: arrow keys move and select, with no script.', 'aria-label names the group.', 'With buttons: role="group" and aria-pressed on each; the group\'s label still names the choice.'],
     api: {
       'Segmented': modifiers([
         { name: 'div.ds-seg', values: 'role="radiogroup" aria-label', description: 'The group. Add ds-seg--sm or ds-seg--md.' },
         { name: 'label.ds-seg__item', values: 'input[type=radio] + span', description: 'One option. Radios share a name.' },
+        { name: 'button.ds-seg__item', values: 'aria-pressed; in div.ds-seg role="group"', description: 'For a choice that acts at once (a filter): buttons instead of radios, the pressed one is the current choice.' },
+        { name: 'ds-seg--block', values: 'on the group', description: 'The full width, the options sharing it.' },
+        { name: 'ds-seg--grid', values: 'on the group; --ds-seg-cols', description: 'Rows of --ds-seg-cols (default 3) options, for six or so.' },
       ]),
     },
   },
