@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.3.2](https://github.com/NYT87/design-system/compare/ui-v0.3.1...ui-v0.3.2) (2026-12-02)
+
+
+### Features
+
+* **ui:** add ds-btn--block, a full-width button ([62d890f](https://github.com/NYT87/design-system/commit/62d890f9efe76428eb21e5bbc2ac418e7b7d9ed9))
+* **ui:** add ds-btn--block, a full-width button ([9c0b090](https://github.com/NYT87/design-system/commit/9c0b0901abf2743ae1c7fdf8844529b3f9221614))
+* **ui:** add the phone-app parts the Bongsu app needs: button segments and chips, counts, card rows, disclosure, action bar, adaptive sheet ([3dd8d67](https://github.com/NYT87/design-system/commit/3dd8d67b48c16ab222b40fd4e20475da0fc3fc83))
+* **ui:** the phone-app parts the Bongsu app needs ([a993ca4](https://github.com/NYT87/design-system/commit/a993ca4ecd23e1fd1236f401e33dcc44c2d46f52))
+
+
+### Bug Fixes
+
+* **ui:** the app sidebar fits the screen, padding included ([6ba9a40](https://github.com/NYT87/design-system/commit/6ba9a40d406db8680311864aa0d3e0cce513120f))
+* **ui:** the app sidebar fits the screen, padding included ([8951c61](https://github.com/NYT87/design-system/commit/8951c61bb66a4dde20817f9431f7f029cdce6225))
+
 ## [0.3.1](https://github.com/NYT87/design-system/compare/ui-v0.3.0...ui-v0.3.1) (2026-12-02)
 
 
