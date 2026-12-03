@@ -282,6 +282,16 @@ a.ds-tabs__tab { display: inline-flex; align-items: center; text-decoration: non
 .ds-footer__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-6) var(--space-7); padding-block: var(--space-6) var(--space-5); }
 .ds-footer__brand { flex: 1 1 18rem; max-width: 28rem; }
 .ds-footer__tagline { margin: var(--space-2) 0 0; line-height: var(--leading-normal); }
+/* Product footer: brand on the left third, link columns sharing the other two thirds; stacks when narrow. */
+.ds-footer__top:has(> .ds-footer__links) .ds-footer__brand { flex: 1 1 0; min-width: min(100%, 14rem); max-width: none; }
+.ds-footer:has(.ds-footer__links) .ds-footer__bottom { border-top: 0; text-align: center; }
+.ds-footer__links { flex: 2 1 0; min-width: min(100%, 20rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-5); }
+/* Tighter link rows; 1.5rem keeps the WCAG 2.2 minimum target. The heading gains back the 0.25rem so its gap to the first link is unchanged. */
+.ds-footer__links .ds-footer__link { min-height: 1.5rem; }
+.ds-footer__links .ds-footer__heading { margin-bottom: calc(var(--space-2) + 0.25rem); }
+/* Footer bar: one line, the product icon on the left, legal links and copyright on the right; wraps when narrow. */
+.ds-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-4); }
+.ds-footer__bar > .ds-footer__row { align-items: center; }
 .ds-footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
 .ds-footer__heading { margin: 0 0 var(--space-2); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--fg); font-weight: 700; }
 .ds-footer__row { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); }
