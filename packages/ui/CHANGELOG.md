@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.4](https://github.com/NYT87/design-system/compare/ui-v0.3.3...ui-v0.3.4) (2026-12-03)
+
+
+### Features
+
+* **ui:** add a product footer layout and a one-line footer bar ([943dc8c](https://github.com/NYT87/design-system/commit/943dc8ca578f58cb0ef491ddbfa761d0bb2d3727))
+* **ui:** add a product footer layout and a one-line footer bar ([82af2de](https://github.com/NYT87/design-system/commit/82af2deb808a7546ef45f8ece69425f01b57e5e4))
+
 ## [0.3.3](https://github.com/NYT87/design-system/compare/ui-v0.3.2...ui-v0.3.3) (2026-12-02)
 
 
